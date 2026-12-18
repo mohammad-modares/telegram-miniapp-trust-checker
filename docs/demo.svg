@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-label="Terminal demo of telegram-miniapp-trust-checker">
+  <rect width="920" height="430" rx="14" fill="#0d1117"/>
+  <circle cx="28" cy="26" r="7" fill="#f85149"/><circle cx="52" cy="26" r="7" fill="#d29922"/><circle cx="76" cy="26" r="7" fill="#3fb950"/>
+  <text x="104" y="31" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#8b949e">tma-trust-check</text>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="16.5">
+    <text x="28" y="78" fill="#3fb950">$ npx github:mohammad-modares/telegram-miniapp-trust-checker https://claim-telegram-wallet.example.com</text>
+    <text x="28" y="118" fill="#e6edf3">🔎 https://claim-telegram-wallet.example.com/</text>
+    <text x="28" y="148" fill="#f85149">Score: 23/100  Grade: F</text>
+    <text x="28" y="178" fill="#e6edf3">High risk on basic checks. Do not connect a wallet or send funds.</text>
+    <text x="28" y="218" fill="#f85149">🔴 [high] Domain contains brand-like word “telegram” but is not an official host</text>
+    <text x="28" y="248" fill="#f85149">⛔ [critical] Page appears to ask for a seed phrase / recovery phrase</text>
+    <text x="28" y="278" fill="#d29922">🟠 [medium] Urgency / pressure language</text>
+    <text x="28" y="318" fill="#58a6ff">Deeper review: MiniBazaar — https://minibazaar.app</text>
+    <text x="28" y="356" fill="#8b949e">Basic checks only. A high score is not a guarantee of safety.</text>
+  </g>
+</svg>

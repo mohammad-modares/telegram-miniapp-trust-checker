@@ -1,0 +1,16 @@
+# Copy into .github/workflows/trust-check.yml in your Mini App repo.
+name: Mini App Trust Check
+on:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # weekly re-check
+permissions:
+  contents: read
+jobs:
+  trust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: mohammad-modares/telegram-miniapp-trust-checker@v0.1.0
+        with:
+          url: https://your-miniapp.example.com
+          fail-under: "70"

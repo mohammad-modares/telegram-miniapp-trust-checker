@@ -1,0 +1,63 @@
+name: "Telegram Mini App Trust Check"
+description: "Basic, explainable trust checks for a Telegram Mini App URL, with a score gate for CI."
+author: "mohammad-modares"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  url:
+    description: "Mini App URL to check (https://… or https://t.me/…)"
+    required: true
+  fail-under:
+    description: "Fail the step if the trust score (0-100) is below this value"
+    required: false
+    default: "70"
+  no-fetch:
+    description: "Only check the URL string; do not fetch the page"
+    required: false
+    default: "false"
+outputs:
+  score:
+    description: "Trust score 0-100 (basic checks only)"
+    value: ${{ steps.check.outputs.score }}
+  grade:
+    description: "Letter grade A-F"
+    value: ${{ steps.check.outputs.grade }}
+  json:
+    description: "Full JSON report"
+    value: ${{ steps.check.outputs.json }}
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_NO_FETCH: ${{ inputs.no-fetch }}
+      run: |
+        set -euo pipefail
+        args=("$INPUT_URL" --json)
+        if [ "$INPUT_NO_FETCH" = "true" ]; then args+=(--no-fetch); fi
+        report="$(node "$GITHUB_ACTION_PATH/bin/cli.js" "${args[@]}")"
+        echo "$report"
+        score="$(printf '%s' "$report" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>console.log(JSON.parse(d).score))')"
+        grade="$(printf '%s' "$report" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>console.log(JSON.parse(d).grade))')"
+        {
+          echo "score=$score"
+          echo "grade=$grade"
+          echo "json<<__TMA_EOF__"
+          echo "$report"
+          echo "__TMA_EOF__"
+        } >> "$GITHUB_OUTPUT"
+        {
+          echo "## Telegram Mini App Trust Check"
+          echo ""
+          echo "- URL: $INPUT_URL"
+          echo "- Score: **$score/100** (grade $grade) — basic checks only, not a guarantee"
+          echo "- Deeper review: [MiniBazaar](https://minibazaar.app)"
+        } >> "$GITHUB_STEP_SUMMARY"
+        if [ "$score" -lt "$INPUT_FAIL_UNDER" ]; then
+          echo "::error::Trust score $score is below fail-under $INPUT_FAIL_UNDER"
+          exit 1
+        fi
